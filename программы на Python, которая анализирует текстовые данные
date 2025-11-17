@@ -1,0 +1,36 @@
+import re
+from collections import Counter
+
+def analyze_text(text):
+    # Удаляем лишние пробелы
+    cleaned = text.strip()
+
+    # Подсчёт символов
+    char_count = len(cleaned)
+
+    # Подсчёт слов
+    words = re.findall(r'\w+', cleaned.lower())
+    word_count = len(words)
+
+    # Подсчёт предложений
+    sentences = re.split(r'[.!?]+', cleaned)
+    sentences = [s for s in sentences if s.strip()]
+    sentence_count = len(sentences)
+
+    # Частотный анализ слов
+    word_freq = Counter(words)
+
+    return {
+        "characters": char_count,
+        "words": word_count,
+        "sentences": sentence_count,
+        "top_words": word_freq.most_common(5)
+    }
+
+# Пример использования:
+if __name__ == "__main__":
+    text = """Пример текста. Этот текст анализируется! Он содержит несколько предложений?"""
+    
+    result = analyze_text(text)
+    for key, value in result.items():
+        print(f"{key}: {value}")
